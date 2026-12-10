@@ -23,7 +23,7 @@ renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 const look = { expo: 1.0, bloom: .075, sun: 1.0 };
 
 async function noiseTextures() {
-  const [a, b] = await Promise.all([loadRaw('/assets/n3.bin'), loadRaw('/assets/n2.bin')]);
+  const [a, b] = await Promise.all([loadRaw('./assets/n3.bin'), loadRaw('./assets/n2.bin')]);
   const n3 = new THREE.Data3DTexture(new Uint8Array(a), 128, 128, 128);
   n3.format = THREE.RGBAFormat; n3.type = THREE.UnsignedByteType;
   n3.wrapS = n3.wrapT = n3.wrapR = THREE.RepeatWrapping;

@@ -490,8 +490,8 @@ const RANGE = {
 const CASTS = { fern: false, shrub: false };
 
 export async function make(ctx) {
-  const index = await (await fetch('/assets/scatter.json')).json();
-  const raw = new Float32Array(await loadRaw('/assets/scatter.bin'));
+  const index = await (await fetch('./assets/scatter.json')).json();
+  const raw = new Float32Array(await loadRaw('./assets/scatter.bin'));
   const atlas = paintAtlas();
   const group = new THREE.Group();
   const CELL = 200;

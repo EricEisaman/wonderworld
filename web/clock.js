@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 
 export async function makeClock() {
-  const B = await (await fetch('/beats.json')).json();
+  const B = await (await fetch('./beats.json')).json();
   const K = B.track, hz = B.hz, t0 = B.t0;
   const names = Object.keys(K);
   const n = K.camx.length;

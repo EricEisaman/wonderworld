@@ -4,8 +4,8 @@ import { mat, loadRaw } from './lib.js';
 import { G, U, COMMON, SHADOW } from './common.js';
 
 export async function loadTerrain() {
-  const meta = await (await fetch('/assets/terrain.json')).json();
-  const [r, a, b, l] = await Promise.all(['relief', 'ma', 'mb', 'light'].map(n => loadRaw(`/assets/terrain_${n}.bin`)));
+  const meta = await (await fetch('./assets/terrain.json')).json();
+  const [r, a, b, l] = await Promise.all(['relief', 'ma', 'mb', 'light'].map(n => loadRaw(`./assets/terrain_${n}.bin`)));
   const { nx, nz } = meta;
   const relief = new Float32Array(r), ma = new Uint8Array(a), mb = new Uint8Array(b), lm = new Uint8Array(l);
   const tex = (data, format, type, mips) => {

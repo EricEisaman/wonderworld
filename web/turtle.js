@@ -481,8 +481,8 @@ function tailGeometry() {
 }
 
 export async function make(ctx) {
-  const info = await (await fetch('/assets/turtle.json')).json();
-  const buf = await loadRaw('/assets/turtle.bin');
+  const info = await (await fetch('./assets/turtle.json')).json();
+  const buf = await loadRaw('./assets/turtle.bin');
   const nv = info.nv, nf = info.nf;
   const data = new Float32Array(buf, 0, nv * 8);
   const index = new Uint32Array(buf, nv * 32, nf * 3);
